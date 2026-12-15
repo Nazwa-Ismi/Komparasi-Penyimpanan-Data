@@ -1,0 +1,103 @@
+{
+  "nama": "MongoDB",
+  "jenis": "NoSQL berbasis dokumen",
+  "ringkasan": "MongoDB menyimpan data sebagai dokumen mirip JSON di dalam koleksi. Bentuk data bisa berubah dengan mudah, sehingga cocok untuk data yang beragam dan terus berkembang. MongoDB juga bisa membagi data ke banyak server lewat sharding dan tetap melayani data lewat replica set.",
+  "karakteristik": [
+    "Menyimpan data sebagai dokumen BSON (mirip JSON) di dalam koleksi.",
+    "Tidak wajib memakai skema tetap, jadi tiap dokumen boleh punya bidang berbeda.",
+    "Mendukung replica set untuk salinan data dan sharding untuk membagi data ke banyak server.",
+    "Konsistensi bisa diatur: kuat di satu server atau eventual consistency saat tersebar."
+  ],
+  "kelebihan": [
+    "Bentuk data fleksibel sehingga cepat beradaptasi saat kebutuhan berubah.",
+    "Pengembangan cepat karena dokumen langsung mewakili objek di aplikasi.",
+    "Skalabilitas horizontal lewat sharding untuk data besar.",
+    "Ketersediaan tinggi lewat replica set dengan failover otomatis."
+  ],
+  "kekurangan": [
+    "Kurang cocok untuk transaksi ketat lintas dokumen yang rumit.",
+    "Kueri kompleks dengan banyak relasi (join) lebih terbatas dibanding SQL.",
+    "Duplikasi data bisa meningkat karena data sering disimpan di dalam satu dokumen.",
+    "Konsistensi pada cluster tersebar bersifat eventual secara bawaan."
+  ],
+  "cocok_untuk": [
+    "Data berbentuk dokumen yang isinya berbeda-beda, seperti profil pengguna dan katalog produk.",
+    "Data yang strukturnya sering berubah dan perlu rilis cepat.",
+    "Aplikasi yang perlu menangani data dalam jumlah besar dan tetap tersedia."
+  ],
+  "kurang_cocok_untuk": [
+    "Transaksi keuangan yang menuntut konsistensi ketat lintas banyak catatan.",
+    "Laporan analitik rumit yang butuh banyak join antar-entitas.",
+    "Data kecil yang seluruhnya rapi dan cukup disimpan di satu server relasional."
+  ],
+  "contoh_pemakaian": [
+    "Katalog produk dengan atribut berbeda untuk tiap jenis barang.",
+    "Profil pengguna dan keranjang belanja di toko online.",
+    "Log aktivitas dan data konten yang bentuknya terus berubah."
+  ],
+  "skor": {
+    "bentuk_data": { "terstruktur": 0, "beragam": 2 },
+    "konsistensi": { "ketat": 1, "longgar": 1 },
+    "skala": { "satu_server": 1, "besar": 2 },
+    "pola_akses": { "kueri_kompleks": 1, "tulis_masif": 1 },
+    "perubahan": { "sering": 2, "jarang": 0 },
+    "ketersediaan": { "boleh_jeda": 1, "harus_selalu": 2 }
+  },
+  "glosarium": [
+    {
+      "istilah": "Dokumen",
+      "arti": "Satu catatan utuh di MongoDB, mirip satu objek JSON, misalnya satu produk beserta semua atributnya."
+    },
+    {
+      "istilah": "BSON",
+      "arti": "Format biner yang dipakai MongoDB untuk menyimpan dokumen. BSON mendukung tipe data lebih banyak daripada JSON."
+    },
+    {
+      "istilah": "Schema-less",
+      "arti": "Dokumen dalam satu koleksi tidak wajib punya bidang yang sama, jadi struktur data bisa berbeda-beda."
+    },
+    {
+      "istilah": "Replica set",
+      "arti": "Kelompok server MongoDB yang menyimpan salinan data yang sama. Kalau server utama mati, server lain mengambil alih."
+    },
+    {
+      "istilah": "Sharding",
+      "arti": "Cara membagi data ke beberapa server (shard) supaya ruang simpan dan beban kerja bisa bertambah."
+    },
+    {
+      "istilah": "Aggregation",
+      "arti": "Fitur pipa pengolahan data di MongoDB untuk menyaring, mengelompokkan, dan merangkum data."
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Apa bentuk utama penyimpanan data di MongoDB?",
+      "pilihan": [
+        "Tabel dengan baris dan kolom",
+        "Dokumen mirip JSON (BSON)",
+        "Pasangan kunci-nilai saja",
+        "Berkas teks biasa"
+      ],
+      "benar": 1,
+      "penjelasan": "MongoDB menyimpan data dalam koleksi yang berisi dokumen berformat BSON."
+    },
+    {
+      "pertanyaan": "Fitur MongoDB yang menyimpan salinan data di beberapa server agar tetap tersedia disebut...",
+      "pilihan": ["Sharding", "Indexing", "Replica set", "Aggregation"],
+      "benar": 2,
+      "penjelasan": "Replica set menyimpan salinan data yang sama. Jika server utama mati, anggota lain mengambil alih."
+    },
+    {
+      "pertanyaan": "Kapan MongoDB sebaiknya tidak dipakai?",
+      "pilihan": [
+        "Katalog produk dengan atribut yang beragam",
+        "Struktur data yang sering berubah",
+        "Transaksi keuangan yang butuh konsistensi ketat lintas dokumen",
+        "Aplikasi yang perlu skala besar dan tetap tersedia"
+      ],
+      "benar": 2,
+      "penjelasan": "Transaksi ketat lintas banyak catatan lebih aman di basis data relasional yang mendukung ACID penuh."
+    }
+  ],
+  "referensi": ["Chauhan (2019)", "Györödi et al. (2022)", "Makris et al. (2021)"]
+}
