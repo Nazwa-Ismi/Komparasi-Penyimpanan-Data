@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datafork - Pemandu Penyimpanan Big Data</title>
+  <meta name="description" content="Jawab enam pertanyaan singkat untuk tahu apakah SQL, MongoDB, atau Cassandra yang cocok untuk proyekmu.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="df-body">
+
+  <header class="df-nav">
+    <div class="df-wrap">
+      <a class="df-brand" href="index.html">
+        <span class="df-logo"><svg class="df-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        Datafork
+      </a>
+      <nav class="df-links" aria-label="Navigasi utama">
+        <a href="index.html" class="is-active" aria-current="page">Beranda</a>
+        <a href="pemandu.html">Pemandu</a>
+        <a href="belajar.html">Belajar</a>
+        <a href="kuis.html">Kuis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="df-main">
+    <div class="df-wrap">
+
+      <section class="df-hero" aria-labelledby="judul">
+        <div>
+          <span class="df-tag df-mono">Pemandu penyimpanan Big Data</span>
+          <h1 id="judul">Pilih database <span>yang tepat.</span></h1>
+          <p class="df-lead">Jawab enam pertanyaan singkat untuk tahu apakah SQL, MongoDB, atau Cassandra yang cocok untuk proyekmu.</p>
+          <div class="df-cta">
+            <a class="df-btn" href="pemandu.html">
+              Mulai pemandu
+              <svg class="df-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <small>6 pertanyaan · ±2 menit</small>
+          </div>
+        </div>
+
+        <aside class="df-map" aria-label="Peta penyimpanan: SQL, MongoDB, Cassandra">
+          <div class="df-map-head df-mono"><span>Peta penyimpanan</span><span>Gbr. 01</span></div>
+
+          <a class="df-map-row" href="belajar.html">
+            <span class="df-map-ico"><svg class="df-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
+            <span><b>SQL</b><small>Tabel relasional</small></span>
+            <span class="df-num df-mono">01</span>
+          </a>
+          <a class="df-map-row" href="belajar.html">
+            <span class="df-map-ico"><svg class="df-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+            <span><b>MongoDB</b><small>Dokumen fleksibel</small></span>
+            <span class="df-num df-mono">02</span>
+          </a>
+          <a class="df-map-row" href="belajar.html">
+            <span class="df-map-ico"><svg class="df-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5.2 6.4M12 11l5.2 6.4"/></svg></span>
+            <span><b>Cassandra</b><small>Wide-column terdistribusi</small></span>
+            <span class="df-num df-mono">03</span>
+          </a>
+
+          <div class="df-map-foot df-mono">
+            <span>Tiga model. Kompromi berbeda.</span>
+            <svg class="df-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+        </aside>
+      </section>
+
+      <section class="df-examples" aria-labelledby="judul-contoh">
+        <div class="df-section-head">
+          <div>
+            <h2 id="judul-contoh">Coba sebuah contoh</h2>
+            <p>Pilih satu proyek untuk mengisi pemandu otomatis. Kamu tetap bisa mengubah jawaban apa pun.</p>
+          </div>
+          <span class="df-pill df-mono" id="jumlah-contoh">04 PROYEK</span>
+        </div>
+        <div class="df-example-grid" id="daftar-contoh"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="df-footer">
+    <div class="df-wrap">
+      <a class="df-brand" href="index.html">
+        <span class="df-logo"><svg class="df-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        Datafork
+      </a>
+      <span>Pemandu penyimpanan Big Data untuk pemula.</span>
+      <div class="df-footer-tags">SQL<i>/</i>MONGODB<i>/</i>CASSANDRA</div>
+    </div>
+  </footer>
+
+  <script src="js/contoh.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

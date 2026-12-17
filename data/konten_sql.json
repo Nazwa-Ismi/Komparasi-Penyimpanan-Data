@@ -1,0 +1,108 @@
+{
+  "nama": "SQL",
+  "jenis": "Basis data relasional",
+  "ringkasan": "SQL menyimpan data dalam tabel berisi baris dan kolom yang saling terhubung lewat kunci. Strukturnya ditetapkan di awal, dan SQL sangat kuat untuk kueri rumit serta transaksi yang harus akurat, seperti pada sistem perbankan.",
+  "karakteristik": [
+    "Data tersusun dalam tabel dengan skema (daftar kolom dan tipe data) yang tetap",
+    "Antartabel dihubungkan dengan primary key dan foreign key",
+    "Memakai bahasa kueri standar SQL, termasuk JOIN untuk menggabungkan tabel",
+    "Mendukung transaksi dengan sifat ACID",
+    "Contoh sistem: MySQL, PostgreSQL, SQL Server, Oracle"
+  ],
+  "kelebihan": [
+    "Konsistensi data kuat, sehingga cocok untuk data yang harus akurat",
+    "Kueri kompleks (gabungan tabel, pengelompokan, perhitungan) mudah ditulis",
+    "Normalisasi mengurangi data ganda dan menjaga data tetap rapi",
+    "Bahasa SQL standar dan ekosistem alatnya sangat matang"
+  ],
+  "kekurangan": [
+    "Skema yang kaku, jadi mengubah struktur pada data besar bisa merepotkan",
+    "Umumnya diperbesar dengan memperkuat satu server (vertikal), sedangkan penyebaran ke banyak server lebih rumit",
+    "Kurang luwes untuk data yang bentuknya beragam atau bersarang",
+    "JOIN pada data yang sangat besar bisa melambat"
+  ],
+  "cocok_untuk": [
+    "Data terstruktur dengan relasi yang jelas",
+    "Transaksi yang harus berhasil seluruhnya atau dibatalkan seluruhnya",
+    "Laporan dan analisis yang sering menggabungkan banyak tabel",
+    "Aplikasi dengan struktur data yang jarang berubah"
+  ],
+  "kurang_cocok_untuk": [
+    "Data yang isiannya sangat beragam dan sering berubah bentuk",
+    "Penulisan data masif terus-menerus yang harus tersebar di banyak server",
+    "Aplikasi yang harus tetap menulis walau sebagian wilayah server mati"
+  ],
+  "contoh_pemakaian": [
+    "Sistem perbankan dan transfer uang",
+    "Toko online (pesanan, stok, pembayaran)",
+    "Sistem akademik dan kepegawaian"
+  ],
+  "skor": {
+    "bentuk_data": { "terstruktur": 2, "beragam": 0 },
+    "konsistensi": { "ketat": 3, "longgar": 0 },
+    "skala": { "satu_server": 2, "besar": 0 },
+    "pola_akses": { "kueri_kompleks": 3, "tulis_masif": 0 },
+    "perubahan": { "sering": 0, "jarang": 2 },
+    "ketersediaan": { "boleh_jeda": 1, "harus_selalu": 1 }
+  },
+  "glosarium": [
+    {
+      "istilah": "ACID",
+      "arti": "Empat sifat transaksi yang menjaga data tetap benar: Atomicity (semua langkah berhasil atau semuanya batal), Consistency (data selalu memenuhi aturan), Isolation (transaksi yang berjalan bersamaan tidak saling mengganggu), dan Durability (data yang sudah disimpan tidak hilang)."
+    },
+    {
+      "istilah": "Normalisasi",
+      "arti": "Cara merapikan rancangan tabel dengan memecah data menjadi beberapa tabel agar tidak ada data ganda dan perubahan cukup dilakukan di satu tempat."
+    },
+    {
+      "istilah": "Join",
+      "arti": "Perintah untuk menggabungkan baris dari dua tabel atau lebih berdasarkan kolom yang berhubungan, misalnya menggabungkan tabel pelanggan dengan tabel pesanan."
+    },
+    {
+      "istilah": "Primary key dan foreign key",
+      "arti": "Primary key adalah kolom yang mengenali setiap baris secara unik dalam satu tabel (misalnya id_pelanggan). Foreign key adalah kolom di tabel lain yang menunjuk ke primary key tersebut sehingga kedua tabel terhubung."
+    },
+    {
+      "istilah": "Skema",
+      "arti": "Rancangan yang menetapkan tabel, kolom, tipe data, dan aturan dalam sebuah basis data. Pada SQL, skema harus ditetapkan lebih dulu sebelum data dimasukkan."
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Pada sistem transfer uang, jika pengurangan saldo pengirim berhasil tetapi penambahan saldo penerima gagal, seluruh proses dibatalkan. Sifat ACID yang dipakai adalah...",
+      "pilihan": ["Atomicity", "Consistency", "Isolation", "Durability"],
+      "benar": 0,
+      "penjelasan": "Atomicity berarti satu transaksi dianggap satu kesatuan: semua langkahnya berhasil atau semuanya dibatalkan."
+    },
+    {
+      "pertanyaan": "Kolom yang mengenali setiap baris dalam sebuah tabel secara unik disebut...",
+      "pilihan": ["Foreign key", "Primary key", "Join", "Skema"],
+      "benar": 1,
+      "penjelasan": "Primary key bersifat unik untuk tiap baris. Foreign key adalah kolom di tabel lain yang menunjuk ke primary key."
+    },
+    {
+      "pertanyaan": "Untuk menggabungkan data tabel pelanggan dan tabel pesanan dalam satu hasil kueri, perintah yang dipakai adalah...",
+      "pilihan": ["Normalisasi", "Sharding", "Join", "Aggregation pipeline"],
+      "benar": 2,
+      "penjelasan": "JOIN menggabungkan baris dari beberapa tabel berdasarkan kolom yang berhubungan, biasanya foreign key dan primary key."
+    },
+    {
+      "pertanyaan": "Tujuan utama normalisasi pada basis data relasional adalah...",
+      "pilihan": [
+        "Mengurangi data ganda dan menjaga data tetap rapi",
+        "Membuat data tersebar di banyak server",
+        "Menghilangkan kebutuhan primary key",
+        "Membuat skema tidak perlu ditetapkan di awal"
+      ],
+      "benar": 0,
+      "penjelasan": "Normalisasi memecah data ke beberapa tabel agar tidak ada pengulangan data dan perubahan cukup dilakukan di satu tempat."
+    }
+  ],
+  "referensi": [
+    "Ali, Shafique, Majeed, & Raza (2019)",
+    "Makris dkk. (2021)",
+    "Suliyanti (2019)",
+    "Hilman dkk. (2025)",
+    "Ying dkk. (2025)"
+  ]
+}

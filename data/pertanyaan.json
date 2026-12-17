@@ -1,0 +1,112 @@
+{
+  "pertanyaan": [
+    {
+      "id": "bentuk_data",
+      "nomor": 1,
+      "label": "Struktur data",
+      "judul": "Bagaimana data kamu tersusun?",
+      "pilihan": [
+        {
+          "id": "terstruktur",
+          "teks": "Baris dan tabel yang saling berelasi",
+          "penjelasan": "Data rapi seperti tabel: tiap baris punya kolom yang sama dan antartabel saling terhubung, misalnya pelanggan dan pesanan."
+        },
+        {
+          "id": "beragam",
+          "teks": "Dokumen atau bentuk yang bervariasi",
+          "penjelasan": "Tiap data bisa punya isian berbeda dan bersarang seperti JSON, misalnya produk dengan atribut yang tidak sama."
+        }
+      ]
+    },
+    {
+      "id": "konsistensi",
+      "nomor": 2,
+      "label": "Konsistensi",
+      "judul": "Apa yang harus terjadi setelah data ditulis?",
+      "pilihan": [
+        {
+          "id": "ketat",
+          "teks": "Perubahan terkait harus berhasil bersamaan",
+          "penjelasan": "Semua langkah berhasil atau semuanya dibatalkan, dan data yang dibaca selalu yang terbaru. Contoh: transfer uang."
+        },
+        {
+          "id": "longgar",
+          "teks": "Data sedikit usang sesaat tidak masalah",
+          "penjelasan": "Perubahan boleh sampai ke semua server dengan jeda singkat, asalkan akhirnya sama. Contoh: jumlah suka pada sebuah kiriman."
+        }
+      ]
+    },
+    {
+      "id": "skala",
+      "nomor": 3,
+      "label": "Skala",
+      "judul": "Seberapa besar data dan beban yang diharapkan?",
+      "pilihan": [
+        {
+          "id": "satu_server",
+          "teks": "Cukup di satu server",
+          "penjelasan": "Data dan lalu lintas masih bisa ditangani satu mesin yang diperkuat bila perlu."
+        },
+        {
+          "id": "besar",
+          "teks": "Sangat besar dan perlu tersebar",
+          "penjelasan": "Data atau lalu lintasnya terlalu besar untuk satu mesin, sehingga harus dibagi ke banyak server."
+        }
+      ]
+    },
+    {
+      "id": "pola_akses",
+      "nomor": 4,
+      "label": "Pola akses",
+      "judul": "Bagaimana kamu akan mengambil data?",
+      "pilihan": [
+        {
+          "id": "kueri_kompleks",
+          "teks": "Menggabungkan dan menyaring dengan kueri rumit",
+          "penjelasan": "Sering menggabungkan beberapa tabel, mengelompokkan, atau menghitung. Contoh: laporan penjualan per bulan."
+        },
+        {
+          "id": "tulis_masif",
+          "teks": "Terutama menulis data baru dalam jumlah besar",
+          "penjelasan": "Data baru masuk terus-menerus dalam jumlah sangat besar dan dibaca dengan pola yang sederhana. Contoh: log atau sensor."
+        }
+      ]
+    },
+    {
+      "id": "perubahan",
+      "nomor": 5,
+      "label": "Perubahan struktur",
+      "judul": "Seberapa sering isian data berubah?",
+      "pilihan": [
+        {
+          "id": "sering",
+          "teks": "Sering, isian tiap data bisa berbeda",
+          "penjelasan": "Kolom atau isian baru sering muncul dan tidak semua data memilikinya."
+        },
+        {
+          "id": "jarang",
+          "teks": "Jarang, isian sudah pasti",
+          "penjelasan": "Struktur data stabil dan sudah dirancang sejak awal, sehingga perubahan hanya sesekali."
+        }
+      ]
+    },
+    {
+      "id": "ketersediaan",
+      "nomor": 6,
+      "label": "Ketersediaan",
+      "judul": "Bagaimana jika sebuah server mati?",
+      "pilihan": [
+        {
+          "id": "boleh_jeda",
+          "teks": "Boleh jeda singkat saat pemulihan",
+          "penjelasan": "Pengguna boleh menunggu sebentar sampai server cadangan mengambil alih."
+        },
+        {
+          "id": "harus_selalu",
+          "teks": "Harus selalu menyala, bahkan lintas wilayah",
+          "penjelasan": "Aplikasi harus tetap bisa membaca dan menulis walau ada server atau pusat data yang mati."
+        }
+      ]
+    }
+  ]
+}
