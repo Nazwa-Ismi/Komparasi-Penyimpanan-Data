@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar — Pemandu Penyimpanan Big Data</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f6f9f7;
+      --bg-card: #ffffff;
+      --bg-soft: #e6f0ea;
+      --brand-dark: #154734;
+      --brand-mid: #1f6348;
+      --text-main: #18221e;
+      --text-muted: #5a6a63;
+      --border-subtle: #dbe4de;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar-custom {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.9rem 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      background-color: var(--brand-dark);
+      color: #ffffff;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .navbar-brand-text {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+    .nav-link-custom {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.95rem !important;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-link-custom:hover {
+      color: var(--brand-dark);
+      background-color: var(--bg-soft);
+    }
+    .nav-link-custom.active {
+      color: var(--brand-dark);
+      background-color: var(--bg-soft);
+      font-weight: 600;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-mid);
+    }
+    .page-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-top: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .page-subtitle {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    /* Cards */
+    .model-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .model-card:hover {
+      border-color: #b4c9bc;
+      transform: translateY(-2px);
+    }
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      background-color: var(--bg-soft);
+      color: var(--brand-dark);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .model-number {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--brand-mid);
+      text-transform: uppercase;
+    }
+    .model-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 1.1rem;
+      margin-bottom: 0.15rem;
+    }
+    .model-type {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brand-mid);
+      margin-bottom: 0.85rem;
+    }
+    .model-summary {
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+    .model-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.85rem;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+    .model-footer strong {
+      font-weight: 600;
+    }
+
+    /* Comparison Table */
+    .table-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .compare-table {
+      margin-bottom: 0;
+      font-size: 0.92rem;
+    }
+    .compare-table thead th {
+      background-color: #eaf2ed;
+      color: var(--brand-dark);
+      font-weight: 700;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .compare-table tbody td {
+      padding: 0.9rem 1.25rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .compare-table tbody td:first-child {
+      font-weight: 700;
+      color: var(--text-main);
+      width: 18%;
+    }
+
+    /* Glossary */
+    .glossary-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      height: 100%;
+    }
+    .glossary-term {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+    .glossary-def {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-subtle);
+      background-color: #ffffff;
+      padding: 1.15rem 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <span class="navbar-brand-text">Datafork</span>
+      </a>
+      <div class="navbar-nav gap-1">
+        <a class="nav-link-custom" href="index.html">Beranda</a>
+        <a class="nav-link-custom" href="pemandu.html">Pemandu</a>
+        <a class="nav-link-custom active" href="belajar.html">Belajar</a>
+        <a class="nav-link-custom" href="kuis.html">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container py-5">
+    <!-- Header -->
+    <header class="mb-5">
+      <div class="eyebrow">Catatan / Belajar</div>
+      <h1 class="page-title">Tiga cara menyimpan data</h1>
+      <p class="page-subtitle">
+        Kenali kelebihan masing-masing database, lalu bandingkan perbedaannya secara berdampingan supaya lebih mudah memilih.
+      </p>
+    </header>
+
+    <!-- 3 Database Cards -->
+    <section class="mb-5">
+      <div class="row g-4" id="modelCardsContainer">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-baseline mb-3">
+        <h2 class="section-title mb-0">Bandingkan sekilas</h2>
+        <span class="eyebrow">Berdampingan</span>
+      </div>
+      <div class="table-card table-responsive">
+        <table class="table compare-table">
+          <thead>
+            <tr>
+              <th>Dimensi</th>
+              <th>SQL</th>
+              <th>MongoDB</th>
+              <th>Cassandra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Model data</td>
+              <td>Tabel yang saling berelasi</td>
+              <td>Dokumen yang fleksibel (JSON/BSON)</td>
+              <td>Baris wide-column yang terpartisi</td>
+            </tr>
+            <tr>
+              <td>Pola baca</td>
+              <td>Join dan kueri fleksibel</td>
+              <td>Kueri berdasarkan field dan index</td>
+              <td>Baca berbasis kunci; dirancang dari awal</td>
+            </tr>
+            <tr>
+              <td>Konsistensi</td>
+              <td>Transaksi ketat (ACID)</td>
+              <td>Bisa diatur (read/write concerns)</td>
+              <td>Tunable consistency per operasi</td>
+            </tr>
+            <tr>
+              <td>Skalabilitas</td>
+              <td>Biasanya mulai dari satu server utama</td>
+              <td>Sharding koleksi ke banyak server</td>
+              <td>Tambah node secara horizontal lintas wilayah</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Glossary -->
+    <section class="mb-3">
+      <div class="d-flex justify-content-between align-items-baseline mb-3">
+        <h2 class="section-title mb-0">Glosarium cepat</h2>
+        <span class="eyebrow" id="glossaryCount">0 istilah</span>
+      </div>
+      <div class="row g-3" id="glossaryContainer">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="brand-mark" style="width: 24px; height: 24px; border-radius: 6px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <strong class="text-dark">Datafork</strong>
+      </div>
+      <div>Pemandu Penyimpanan Big Data untuk mahasiswa &amp; pemula.</div>
+      <div class="eyebrow" style="letter-spacing: 0.08em;">SQL &nbsp;/&nbsp; MONGODB &nbsp;/&nbsp; CASSANDRA</div>
+    </div>
+  </footer>
+
+  <script>
+    const ICONS = {
+      SQL: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>`,
+      MongoDB: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+      Cassandra: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><line x1="10.8" y1="7.2" x2="7.2" y2="15.8"/><line x1="13.2" y1="7.2" x2="16.8" y2="15.8"/><line x1="8.5" y1="18" x2="15.5" y2="18"/></svg>`
+    };
+
+    const FALLBACK_DATA = {
+      sql: {
+        nama: "SQL",
+        jenis: "Relasional",
+        ringkasan: "Menyimpan data di dalam tabel yang terstruktur. Pakai join untuk menghubungkan data dan transaksi agar setiap pembaruan tetap konsisten.",
+        cocok_untuk: ["Pesanan, pembayaran, dan laporan keuangan"],
+        glosarium: [
+          { istilah: "Schema", arti: "Struktur dan aturan baku yang menentukan bentuk data di dalam tabel." },
+          { istilah: "Join", arti: "Kueri untuk menggabungkan baris data yang saling berkaitan dari beberapa tabel." }
+        ]
+      },
+      mongodb: {
+        nama: "MongoDB",
+        jenis: "Dokumen",
+        ringkasan: "Menyimpan data terkait bersama-sama di dalam dokumen fleksibel. Isi tiap dokumen dalam satu koleksi tidak harus selalu memiliki kolom yang sama.",
+        cocok_untuk: ["Katalog produk dan konten yang sering berubah"],
+        glosarium: [
+          { istilah: "BSON", arti: "Format biner mirip JSON yang dipakai MongoDB untuk menyimpan dokumen secara efisien." },
+          { istilah: "Sharding", arti: "Cara membagi data koleksi besar ke beberapa server agar beban tetap ringan." }
+        ]
+      },
+      cassandra: {
+        nama: "Cassandra",
+        jenis: "Wide-Column",
+        ringkasan: "Membagi data ke banyak node sekaligus. Tabel dirancang berdasarkan pola kueri agar mampu menangani penulisan data masif di skala besar.",
+        cocok_untuk: ["Data sensor IoT dan log aktivitas"],
+        glosarium: [
+          { istilah: "Partition Key", arti: "Nilai kunci yang menentukan di server (node) mana data disimpan dan dicari." },
+          { istilah: "Eventual Consistency", arti: "Salinan data di berbagai server akan kembali sinkron setelah jeda waktu singkat." }
+        ]
+      }
+    };
+
+    async function fetchOrFallback(url, fallback) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('File belum tersedia');
+        return await res.json();
+      } catch {
+        return fallback;
+      }
+    }
+
+    async function initLearnPage() {
+      const [sql, mongodb, cassandra] = await Promise.all([
+        fetchOrFallback('data/konten_sql.json', FALLBACK_DATA.sql),
+        fetchOrFallback('data/konten_mongodb.json', FALLBACK_DATA.mongodb),
+        fetchOrFallback('data/konten_cassandra.json', FALLBACK_DATA.cassandra)
+      ]);
+
+      const models = [sql, mongodb, cassandra];
+      const cardsEl = document.getElementById('modelCardsContainer');
+
+      cardsEl.innerHTML = models.map((item, idx) => {
+        const bestFor = Array.isArray(item.cocok_untuk) && item.cocok_untuk.length > 0
+          ? item.cocok_untuk[0]
+          : 'Berbagai kebutuhan data';
+        const icon = ICONS[item.nama] || ICONS.SQL;
+        return `
+          <div class="col-12 col-md-4">
+            <article class="model-card">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="icon-badge">${icon}</span>
+                <span class="model-number">Model 0${idx + 1}</span>
+              </div>
+              <h3 class="model-name">${item.nama}</h3>
+              <div class="model-type">${item.jenis}</div>
+              <p class="model-summary">${item.ringkasan}</p>
+              <div class="model-footer">
+                <strong>Cocok untuk:</strong> ${bestFor}
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+
+      const glossaryItems = [
+        ...(sql.glosarium || []),
+        ...(mongodb.glosarium || []),
+        ...(cassandra.glosarium || [])
+      ];
+
+      document.getElementById('glossaryCount').textContent = `${glossaryItems.length} istilah`;
+      const glossaryEl = document.getElementById('glossaryContainer');
+      glossaryEl.innerHTML = glossaryItems.map(g => `
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="glossary-card">
+            <h4 class="glossary-term">${g.istilah}</h4>
+            <p class="glossary-def">${g.arti}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    initLearnPage();
+  </script>
+</body>
+</html>

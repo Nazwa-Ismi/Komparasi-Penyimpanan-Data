@@ -1,0 +1,132 @@
+{
+  "nama": "Cassandra",
+  "jenis": "NoSQL berbasis wide-column",
+  "ringkasan": "Apache Cassandra adalah basis data terdistribusi yang dirancang untuk menyimpan data dalam jumlah sangat besar di banyak server sekaligus. Semua server (node) berperan setara, sehingga tidak ada satu server utama yang jika mati menghentikan seluruh sistem. Cassandra sangat kuat untuk penulisan data yang terus-menerus dan sistem yang harus selalu aktif, tetapi kurang nyaman untuk kueri rumit seperti join.",
+  "karakteristik": [
+    "Model data wide-column: data disimpan dalam tabel dengan baris dan kolom, tetapi dikelompokkan per partisi sehingga satu partisi bisa memuat banyak baris.",
+    "Arsitektur tanpa server utama (masterless, peer-to-peer): semua node setara dan saling berbagi tugas.",
+    "Data direplikasi ke beberapa node, bahkan ke beberapa pusat data, sehingga tetap tersedia saat ada node yang rusak.",
+    "Tingkat konsistensi dapat diatur per kueri (tunable consistency), dari cepat tapi longgar sampai lebih ketat.",
+    "Memakai bahasa kueri CQL yang mirip SQL, tetapi tanpa join dan dengan aturan pencarian yang ketat.",
+    "Dioptimalkan untuk penulisan: data ditulis berurutan ke log dan memori lebih dulu, sehingga tulis sangat cepat."
+  ],
+  "kelebihan": [
+    "Skalabilitas horizontal: kapasitas dan kecepatan naik dengan menambah server murah.",
+    "Penulisan data sangat cepat, cocok untuk data yang masuk terus-menerus.",
+    "Ketersediaan tinggi karena tidak ada titik kegagalan tunggal (single point of failure).",
+    "Mendukung replikasi lintas pusat data dalam satu klaster.",
+    "Konsistensi dapat disesuaikan dengan kebutuhan tiap operasi."
+  ],
+  "kekurangan": [
+    "Tidak mendukung join, sehingga data sering harus diduplikasi antar tabel.",
+    "Tabel harus dirancang berdasarkan kueri yang akan dipakai; kueri di luar rencana sulit atau lambat.",
+    "Konsistensi bersifat eventual secara bawaan, jadi data yang baru ditulis bisa belum terlihat di semua node.",
+    "Tidak memiliki transaksi ACID multi-baris seperti basis data relasional.",
+    "Perancangan dan pengelolaan klaster lebih rumit bagi pemula dibanding SQL."
+  ],
+  "cocok_untuk": [
+    "Data sensor dan perangkat IoT yang masuk terus-menerus.",
+    "Data deret waktu (time series), log, dan riwayat aktivitas pengguna.",
+    "Aplikasi dengan beban tulis sangat besar yang harus selalu aktif.",
+    "Sistem yang tersebar di beberapa wilayah atau pusat data."
+  ],
+  "kurang_cocok_untuk": [
+    "Transaksi keuangan yang butuh konsistensi ketat dan ACID, misalnya perbankan.",
+    "Aplikasi kecil yang cukup berjalan di satu server.",
+    "Analisis ad hoc dengan banyak join dan agregasi rumit.",
+    "Data yang strukturnya sering berubah dan pola kuerinya belum jelas."
+  ],
+  "contoh_pemakaian": [
+    "Pencatatan data sensor suhu, kelembapan, atau lokasi dari ribuan perangkat.",
+    "Penyimpanan riwayat pesan atau aktivitas pengguna pada aplikasi berskala besar.",
+    "Penyimpanan log dan metrik pemantauan sistem.",
+    "Layanan teknologi besar seperti Netflix dan Apple dilaporkan memakai Cassandra untuk data berskala besar."
+  ],
+  "skor": {
+    "bentuk_data": {
+      "terstruktur": 0,
+      "beragam": 1
+    },
+    "konsistensi": {
+      "ketat": 0,
+      "longgar": 2
+    },
+    "skala": {
+      "satu_server": 0,
+      "besar": 3
+    },
+    "pola_akses": {
+      "kueri_kompleks": 0,
+      "tulis_masif": 3
+    },
+    "perubahan": {
+      "sering": 1,
+      "jarang": 0
+    },
+    "ketersediaan": {
+      "boleh_jeda": 0,
+      "harus_selalu": 3
+    }
+  },
+  "glosarium": [
+    {
+      "istilah": "BASE dan eventual consistency",
+      "arti": "BASE (Basically Available, Soft state, Eventually consistent) adalah pendekatan yang mengutamakan sistem tetap berjalan. Dengan eventual consistency, data yang baru diubah mungkin belum sama di semua server untuk sesaat, tetapi pada akhirnya semua salinan akan sama."
+    },
+    {
+      "istilah": "Teorema CAP",
+      "arti": "Aturan yang menyatakan bahwa sistem terdistribusi tidak bisa menjamin sekaligus Consistency, Availability, dan Partition tolerance. Saat jaringan terputus, sistem harus memilih antara konsistensi atau ketersediaan. Cassandra umumnya dikategorikan sebagai sistem AP."
+    },
+    {
+      "istilah": "Skalabilitas horizontal",
+      "arti": "Cara menambah kemampuan sistem dengan menambah jumlah server, bukan memperbesar satu server. Cassandra dirancang agar penambahan server meningkatkan kapasitas secara hampir sebanding."
+    },
+    {
+      "istilah": "Partition key",
+      "arti": "Kolom yang nilainya dipakai untuk menentukan di node mana sebuah data disimpan. Data dengan partition key yang sama berada di partisi yang sama, sehingga pemilihan partition key sangat menentukan kecepatan kueri."
+    },
+    {
+      "istilah": "Wide-column",
+      "arti": "Model penyimpanan yang mengelompokkan data ke dalam partisi, dan tiap partisi dapat memuat banyak baris dengan kolom yang luas. Cocok untuk data yang dibaca per kelompok, misalnya semua pembacaan satu sensor."
+    }
+  ],
+  "kuis": [
+    {
+      "pertanyaan": "Sebuah sistem menerima jutaan data sensor setiap menit dan harus selalu aktif walaupun sebagian server mati. Penyimpanan mana yang paling sesuai?",
+      "pilihan": [
+        "SQL dengan satu server",
+        "MongoDB dengan satu server",
+        "Cassandra dengan banyak node",
+        "Spreadsheet"
+      ],
+      "benar": 2,
+      "penjelasan": "Cassandra dirancang untuk penulisan masif dan ketersediaan tinggi. Karena semua node setara, sistem tetap berjalan saat sebagian node mati."
+    },
+    {
+      "pertanyaan": "Apa fungsi utama partition key pada Cassandra?",
+      "pilihan": [
+        "Menentukan node tempat data disimpan",
+        "Mengenkripsi data",
+        "Menghubungkan dua tabel seperti join",
+        "Menghitung total baris"
+      ],
+      "benar": 0,
+      "penjelasan": "Nilai partition key diolah untuk menentukan partisi dan node penyimpan data. Karena itu, pilihan partition key sangat memengaruhi kecepatan kueri."
+    },
+    {
+      "pertanyaan": "Menurut teorema CAP, Cassandra umumnya dikategorikan sebagai sistem apa?",
+      "pilihan": [
+        "CA, mengutamakan konsistensi dan ketersediaan tanpa toleransi partisi",
+        "CP, selalu mengutamakan konsistensi",
+        "AP, mengutamakan ketersediaan dan toleransi partisi",
+        "Tidak terkait dengan teorema CAP"
+      ],
+      "benar": 2,
+      "penjelasan": "Cassandra umumnya dikategorikan AP: tetap melayani permintaan saat jaringan terputus. Tingkat konsistensinya bisa diatur per kueri, tetapi bawaannya eventual."
+    }
+  ],
+  "referensi": [
+    "Carpenter & Hewitt (2020)",
+    "Ali, Shafique, Majeed, & Raza (2019)"
+  ]
+}
