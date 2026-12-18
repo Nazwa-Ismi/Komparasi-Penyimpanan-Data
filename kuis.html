@@ -1,552 +1,99 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuis — Pemandu Penyimpanan Big Data</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuis — Datafork</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-page: #f6f9f7;
-      --bg-card: #ffffff;
-      --bg-soft: #e6f0ea;
-      --brand-dark: #153c2e;
-      --brand-mid: #1f6348;
-      --accent-bar: #b6d6a8;
-      --text-main: #18221e;
-      --text-muted: #5a6a63;
-      --border-subtle: #dbe4de;
-      --danger-bg: #fdf0f0;
-      --danger-border: #e5a3a3;
-      --danger-text: #8c2626;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* Navbar */
-    .navbar-custom {
-      background-color: #ffffff;
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.9rem 0;
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      background-color: var(--brand-dark);
-      color: #ffffff;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .navbar-brand-text {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-    }
-    .nav-link-custom {
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 0.92rem;
-      padding: 0.45rem 0.95rem !important;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-    .nav-link-custom:hover {
-      color: var(--brand-dark);
-      background-color: var(--bg-soft);
-    }
-    .nav-link-custom.active {
-      color: var(--brand-dark);
-      background-color: var(--bg-soft);
-      font-weight: 600;
-    }
-
-    /* Header */
-    .eyebrow {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brand-mid);
-    }
-    .page-title {
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-      margin-top: 0.35rem;
-      margin-bottom: 0.4rem;
-    }
-    .page-subtitle {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-    }
-
-    /* Question Cards */
-    .quiz-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 1.4rem 1.5rem;
-      margin-bottom: 1.15rem;
-    }
-    .question-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--brand-mid);
-      margin-bottom: 0.45rem;
-    }
-    .question-text {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.45;
-      margin-bottom: 1rem;
-    }
-
-    /* Option Button */
-    .option-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      text-align: left;
-      background-color: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 0.7rem 0.9rem;
-      margin-bottom: 0.55rem;
-      font-size: 0.92rem;
-      color: var(--text-main);
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-    .option-btn:last-child {
-      margin-bottom: 0;
-    }
-    .option-btn:hover:not(:disabled) {
-      border-color: #9ec0aa;
-      background-color: #f9fcfa;
-    }
-    .option-letter {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background-color: #f8faf9;
-      flex-shrink: 0;
-    }
-    .option-check {
-      margin-left: auto;
-      font-weight: 700;
-      color: var(--brand-dark);
-      display: none;
-    }
-
-    /* Selected State */
-    .option-btn.selected {
-      background-color: var(--bg-soft);
-      border-color: var(--brand-mid);
-      color: var(--brand-dark);
-      font-weight: 600;
-    }
-    .option-btn.selected .option-letter {
-      background-color: var(--brand-dark);
-      border-color: var(--brand-dark);
-      color: #ffffff;
-    }
-    .option-btn.selected .option-check {
-      display: inline;
-    }
-
-    /* Correct / Wrong States */
-    .option-btn.correct {
-      background-color: #e4f3e8;
-      border-color: #2e7d4f;
-      color: #15472a;
-      font-weight: 600;
-    }
-    .option-btn.correct .option-letter {
-      background-color: #2e7d4f;
-      border-color: #2e7d4f;
-      color: #ffffff;
-    }
-    .option-btn.wrong {
-      background-color: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-    .option-btn.wrong .option-letter {
-      background-color: var(--danger-text);
-      border-color: var(--danger-text);
-      color: #ffffff;
-    }
-
-    .explanation-box {
-      margin-top: 0.9rem;
-      padding: 0.85rem 1rem;
-      background-color: #f3f8f5;
-      border-left: 3px solid var(--brand-mid);
-      border-radius: 6px;
-      font-size: 0.88rem;
-      color: var(--text-main);
-      line-height: 1.5;
-    }
-
-    /* Sidebar Progress Card */
-    .progress-card {
-      background-color: var(--brand-dark);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin-bottom: 1.15rem;
-    }
-    .progress-eyebrow {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #a8c7b8;
-      margin-bottom: 0.5rem;
-    }
-    .progress-stat {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.95rem;
-    }
-    .progress-segments {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 0.9rem;
-    }
-    .progress-segment {
-      height: 5px;
-      flex: 1;
-      background-color: rgba(255, 255, 255, 0.2);
-      border-radius: 99px;
-      transition: background-color 0.25s ease;
-    }
-    .progress-segment.filled {
-      background-color: var(--accent-bar);
-    }
-    .progress-note {
-      font-size: 0.86rem;
-      color: #d2e3da;
-      margin-bottom: 0;
-    }
-
-    /* Refresher Card */
-    .refresher-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 1.35rem 1.5rem;
-    }
-    .refresher-link {
-      color: var(--brand-dark);
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-    }
-    .refresher-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Action Button */
-    .btn-check-quiz {
-      background-color: var(--bg-soft);
-      color: var(--brand-dark);
-      border: 1px solid #c9dcd0;
-      border-radius: 10px;
-      padding: 0.7rem 1.4rem;
-      font-weight: 600;
-      font-size: 0.94rem;
-      transition: all 0.15s ease;
-    }
-    .btn-check-quiz:hover {
-      background-color: var(--brand-dark);
-      color: #ffffff;
-      border-color: var(--brand-dark);
-    }
-
-    /* Footer */
-    footer {
-      margin-top: auto;
-      border-top: 1px solid var(--border-subtle);
-      background-color: #ffffff;
-      padding: 1.15rem 0;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="kuis.css">
 </head>
 <body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 3 8l9 5 9-5-9-5Z"></path>
+          <path d="m3 12 9 5 9-5"></path>
+          <path d="m3 16 9 5 9-5"></path>
+        </svg>
+      </span>
+      <span class="brand-name">Datafork</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a class="nav-item" href="index.html">Beranda</a>
+      <a class="nav-item" href="pemandu.html">Pemandu</a>
+      <a class="nav-item" href="belajar.html">Belajar</a>
+      <a class="nav-item is-active" href="kuis.html" aria-current="page">Kuis</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand navbar-custom sticky-top">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
-        <span class="brand-mark">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-            <path d="M2 17l10 5 10-5"/>
-            <path d="M2 12l10 5 10-5"/>
-          </svg>
-        </span>
-        <span class="navbar-brand-text">Datafork</span>
-      </a>
-      <div class="navbar-nav gap-1">
-        <a class="nav-link-custom" href="index.html">Beranda</a>
-        <a class="nav-link-custom" href="pemandu.html">Pemandu</a>
-        <a class="nav-link-custom" href="belajar.html">Belajar</a>
-        <a class="nav-link-custom active" href="kuis.html">Kuis</a>
-      </div>
-    </div>
-  </nav>
+<main class="kuis-wrap">
+  <header class="kuis-head">
+    <p class="eyebrow">Latihan / Kuis</p>
+    <h1 class="display-title">Uji pemahamanmu</h1>
+    <p class="lead-line">Beberapa skenario singkat buat ngecek seberapa paham kamu memilih SQL, MongoDB, atau Cassandra.</p>
+  </header>
 
-  <!-- Main Content -->
-  <main class="container py-5">
-    <header class="mb-4">
-      <div class="eyebrow">Latihan / Kuis</div>
-      <h1 class="page-title">Uji pemahamanmu</h1>
-      <p class="page-subtitle">Beberapa skenario singkat buat ngecek seberapa paham kamu memilih SQL, MongoDB, atau Cassandra.</p>
-    </header>
+  <div class="row g-4 align-items-start kuis-grid">
+    <div class="col-lg-8">
+      <div id="quizList"></div>
 
-    <div class="row g-4 align-items-start">
-      <!-- Left Column: Questions -->
-      <div class="col-12 col-lg-8">
-        <div id="quizContainer"></div>
-
-        <div class="d-flex justify-content-between align-items-center mt-4 pt-2">
-          <span class="text-muted small" id="remainingText">Memuat soal...</span>
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-outline-secondary d-none" id="resetQuizBtn" onclick="resetQuiz()">Ulangi kuis</button>
-            <button type="button" class="btn-check-quiz" id="checkQuizBtn" onclick="checkAnswers()">Periksa jawaban &rarr;</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Sticky Sidebar -->
-      <div class="col-12 col-lg-4">
-        <div class="sticky-lg-top" style="top: 5.5rem;">
-          <div class="progress-card">
-            <div class="progress-eyebrow" id="progressLabel">Progres kamu</div>
-            <div class="progress-stat" id="progressStat">0 dari 0 terjawab</div>
-            <div class="progress-segments" id="progressSegments"></div>
-            <p class="progress-note" id="progressNote">Jawab semua soal buat melihat skormu.</p>
-          </div>
-
-          <div class="refresher-card">
-            <div class="d-flex align-items-center gap-2 mb-2">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#153c2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-              </svg>
-              <strong style="font-size: 0.96rem;">Butuh penyegaran?</strong>
-            </div>
-            <p class="text-muted small mb-3">Cek lagi perbedaan tabel, dokumen, dan wide-column di halaman Belajar.</p>
-            <a href="belajar.html" class="refresher-link">Lihat materi database &rarr;</a>
-          </div>
+      <div class="kuis-aksi">
+        <span id="remainingText" class="remaining-text">Memuat soal…</span>
+        <div class="aksi-btns">
+          <button type="button" id="btnReset" class="btn-soft d-none">Ulangi kuis</button>
+          <button type="button" id="btnCheck" class="btn-green">Periksa jawaban <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
-  </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-      <div class="d-flex align-items-center gap-2">
-        <span class="brand-mark" style="width: 24px; height: 24px; border-radius: 6px;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-            <path d="M2 17l10 5 10-5"/>
-            <path d="M2 12l10 5 10-5"/>
-          </svg>
-        </span>
-        <strong class="text-dark">Datafork</strong>
-      </div>
-      <div>Pemandu Penyimpanan Big Data untuk mahasiswa &amp; pemula.</div>
-      <div class="eyebrow" style="letter-spacing: 0.08em;">SQL &nbsp;/&nbsp; MONGODB &nbsp;/&nbsp; CASSANDRA</div>
-    </div>
-  </footer>
+    <aside class="col-lg-4">
+      <div class="sticky-lg-top sidebar-stack">
+        <section class="progress-card" aria-live="polite">
+          <p id="progressLabel" class="progress-eyebrow">Progres kamu</p>
+          <p id="progressStat" class="progress-stat">0 dari 0 terjawab</p>
+          <div id="progressSegments" class="progress-segments"></div>
+          <p id="progressNote" class="progress-note">Jawab semua soal buat melihat skormu.</p>
+        </section>
 
-  <script>
-    const LETTERS = ['A', 'B', 'C', 'D'];
-    let allQuestions = [];
-    let userAnswers = {};
-    let isChecked = false;
-
-    const FALLBACK_QUESTIONS = [
-      {
-        pertanyaan: "Dua saldo rekening bank harus selalu berubah secara bersamaan agar konsisten. Database mana yang paling cocok?",
-        pilihan: ["Database SQL (relasional)", "MongoDB", "Cassandra"],
-        benar: 0,
-        penjelasan: "SQL mendukung transaksi ACID yang ketat sehingga perubahan dua saldo rekening dijamin konsisten sepenuhnya."
-      },
-      {
-        pertanyaan: "Sebuah katalog toko online menyimpan sepatu (dengan ukuran) dan laptop (dengan spesifikasi prosesor). Model mana yang paling pas?",
-        pilihan: ["Baris wide-column Cassandra", "Dokumen MongoDB", "Tabel SQL dengan kolom tetap yang sama"],
-        benar: 1,
-        penjelasan: "Dokumen MongoDB sangat fleksibel untuk produk yang atributnya berbeda-beda dalam satu katalog."
-      },
-      {
-        pertanyaan: "Ribuan sensor IoT mengirim data suhu secara terus-menerus, dan biasanya dibaca berdasarkan ID perangkat dan waktu. Mana pilihan terbaik?",
-        pilihan: ["MongoDB", "Database SQL", "Cassandra"],
-        benar: 2,
-        penjelasan: "Cassandra dirancang untuk penulisan data masif yang stabil dan pencarian cepat berdasarkan partition key seperti ID perangkat dan waktu."
-      }
-    ];
-
-    async function loadQuizQuestions() {
-      const files = [
-        'data/konten_sql.json',
-        'data/konten_mongodb.json',
-        'data/konten_cassandra.json'
-      ];
-      const loaded = [];
-      for (const file of files) {
-        try {
-          const res = await fetch(file);
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.kuis)) loaded.push(...data.kuis);
-          }
-        } catch {
-          // lanjut ke file berikutnya
-        }
-      }
-      allQuestions = loaded.length > 0 ? loaded : FALLBACK_QUESTIONS;
-      renderQuiz();
-      updateSidebar();
-    }
-
-    function renderQuiz() {
-      const container = document.getElementById('quizContainer');
-      container.innerHTML = allQuestions.map((q, qIdx) => {
-        const num = String(qIdx + 1).padStart(2, '0');
-        const optionsHtml = q.pilihan.map((opt, oIdx) => {
-          let stateClass = '';
-          if (isChecked) {
-            if (oIdx === q.benar) stateClass = 'correct';
-            else if (userAnswers[qIdx] === oIdx) stateClass = 'wrong';
-          } else if (userAnswers[qIdx] === oIdx) {
-            stateClass = 'selected';
-          }
-          return `
-            <button
-              type="button"
-              class="option-btn ${stateClass}"
-              ${isChecked ? 'disabled' : ''}
-              onclick="selectOption(${qIdx}, ${oIdx})"
-            >
-              <span class="option-letter">${LETTERS[oIdx] || oIdx + 1}</span>
-              <span>${opt}</span>
-              <span class="option-check">✓</span>
-            </button>
-          `;
-        }).join('');
-
-        const expHtml = isChecked
-          ? `<div class="explanation-box"><strong>Penjelasan:</strong> ${q.penjelasan}</div>`
-          : '';
-
-        return `
-          <div class="quiz-card">
-            <div class="question-label">Soal ${num}</div>
-            <div class="question-text">${q.pertanyaan}</div>
-            <div>${optionsHtml}</div>
-            ${expHtml}
+        <section class="panel refresher-card">
+          <div class="refresher-head">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <h2 class="refresher-title">Butuh penyegaran?</h2>
           </div>
-        `;
-      }).join('');
-    }
+          <p class="refresher-desc">Cek lagi perbedaan tabel, dokumen, dan wide-column di halaman Belajar.</p>
+          <a href="belajar.html" class="refresher-link">Lihat materi database <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+    </aside>
+  </div>
+</main>
 
-    function selectOption(qIdx, oIdx) {
-      if (isChecked) return;
-      userAnswers[qIdx] = oIdx;
-      renderQuiz();
-      updateSidebar();
-    }
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 3 8l9 5 9-5-9-5Z"></path>
+          <path d="m3 12 9 5 9-5"></path>
+          <path d="m3 16 9 5 9-5"></path>
+        </svg>
+      </span>
+      <span>Datafork</span>
+    </a>
+    <p class="footer-tag">Panduan penyimpanan big data untuk pemula.</p>
+    <p class="footer-meta">SQL / MongoDB / Cassandra</p>
+  </div>
+</footer>
 
-    function updateSidebar() {
-      const total = allQuestions.length;
-      const answered = Object.keys(userAnswers).length;
-      const remaining = total - answered;
-
-      const segmentsEl = document.getElementById('progressSegments');
-      segmentsEl.innerHTML = allQuestions.map((_, i) =>
-        `<div class="progress-segment ${userAnswers[i] !== undefined ? 'filled' : ''}"></div>`
-      ).join('');
-
-      if (!isChecked) {
-        document.getElementById('progressLabel').textContent = 'Progres kamu';
-        document.getElementById('progressStat').textContent = `${answered} dari ${total} terjawab`;
-        document.getElementById('progressNote').textContent = remaining > 0
-          ? `Jawab semua ${total} soal buat mengecek pemahamanmu.`
-          : 'Semua soal sudah terjawab! Klik Periksa jawaban.';
-        document.getElementById('remainingText').textContent = remaining > 0
-          ? `${remaining} soal belum dijawab`
-          : 'Siap diperiksa!';
-      } else {
-        let score = 0;
-        allQuestions.forEach((q, i) => {
-          if (userAnswers[i] === q.benar) score++;
-        });
-        document.getElementById('progressLabel').textContent = 'Hasil akhir';
-        document.getElementById('progressStat').textContent = `Skor ${score} / ${total}`;
-        document.getElementById('progressNote').textContent = score === total
-          ? 'Mantap! Semua jawabanmu benar.'
-          : 'Cek penjelasan di tiap soal buat mengulas yang masih keliru.';
-        document.getElementById('remainingText').textContent = `Selesai · ${score} dari ${total} benar`;
-      }
-    }
-
-    function checkAnswers() {
-      if (Object.keys(userAnswers).length === 0) {
-        alert('Pilih minimal satu jawaban dulu sebelum memeriksa ya.');
-        return;
-      }
-      isChecked = true;
-      document.getElementById('checkQuizBtn').classList.add('d-none');
-      document.getElementById('resetQuizBtn').classList.remove('d-none');
-      renderQuiz();
-      updateSidebar();
-    }
-
-    function resetQuiz() {
-      userAnswers = {};
-      isChecked = false;
-      document.getElementById('checkQuizBtn').classList.remove('d-none');
-      document.getElementById('resetQuizBtn').classList.add('d-none');
-      renderQuiz();
-      updateSidebar();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    loadQuizQuestions();
-  </script>
+<script src="kuis.js"></script>
 </body>
 </html>
