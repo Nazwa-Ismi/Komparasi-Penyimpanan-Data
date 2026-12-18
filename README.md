@@ -44,10 +44,6 @@ data/
 
 ## Anggota kelompok
 
-- ISI nama anggota 1
-- ISI nama anggota 2
-- ISI nama anggota 3
-
-## Referensi
-
-Daftar pustaka lengkap ada di laporan.
+- Kayla Rizqgita (1313625014)
+- Alya Irhamni Malawat (1313625017)
+- Nazwa Ismi Zaliyanti (1313625028)
