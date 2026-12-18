@@ -4,8 +4,6 @@ Aplikasi web edukasi yang membantu mahasiswa dan pengembang pemula menentukan **
 
 Projek UAS mata kuliah Data Raya dan Pemrograman, Program Studi Ilmu Komputer, Universitas Negeri Jakarta, 2026. Kelompok 8.
 
-**Tautan aplikasi:** ISI-DENGAN-TAUTAN-GITHUB-PAGES
-
 ## Fitur
 
 - **Pemandu:** enam pertanyaan singkat tentang kebutuhan data (bentuk data, konsistensi, skala, pola akses, perubahan struktur, ketersediaan).
